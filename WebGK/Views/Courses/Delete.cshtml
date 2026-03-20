@@ -1,0 +1,32 @@
+﻿@model WebGK.Models.Course
+
+@{
+    ViewData["Title"] = "Xóa học phần";
+}
+
+<h2>Xóa học phần</h2>
+
+<h4>Bạn có chắc muốn xóa học phần này không?</h4>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Tên học phần</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Số tín chỉ</dt>
+    <dd class="col-sm-9">@Model.Credits</dd>
+
+    <dt class="col-sm-3">Giảng viên</dt>
+    <dd class="col-sm-9">@Model.Lecturer</dd>
+
+    <dt class="col-sm-3">Hình ảnh</dt>
+    <dd class="col-sm-9">
+        <img src="~/images/@Model.Image" width="120" />
+    </dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

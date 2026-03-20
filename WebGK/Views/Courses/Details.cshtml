@@ -1,0 +1,27 @@
+﻿@model WebGK.Models.Course
+
+@{
+    ViewData["Title"] = "Chi tiết học phần";
+}
+
+<h2>Chi tiết học phần</h2>
+
+<div class="card" style="width: 30rem;">
+    <div class="card-body">
+        <h4 class="card-title">@Model.Name</h4>
+
+        <p><strong>Số tín chỉ:</strong> @Model.Credits</p>
+        <p><strong>Giảng viên:</strong> @Model.Lecturer</p>
+        <p><strong>Danh mục:</strong> @Model.Category?.Name</p>
+
+        @if (!string.IsNullOrEmpty(Model.Image))
+        {
+            <div class="mb-3">
+                <img src="@Model.Image" alt="Course Image" style="width:100%; height:auto;" />
+            </div>
+        }
+
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </div>
+</div>

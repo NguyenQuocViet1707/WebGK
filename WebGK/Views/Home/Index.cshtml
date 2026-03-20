@@ -1,0 +1,81 @@
+﻿@model IEnumerable<WebGK.Models.Course>
+
+@{
+    ViewData["Title"] = "Danh sách học phần";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+
+    var enrolledCourseIds = ViewBag.EnrolledCourseIds as List<int> ?? new List<int>();
+}
+
+<h2 class="mb-4">Danh sách học phần</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                @if (!string.IsNullOrEmpty(item.Image))
+                {
+                    string imagePath = item.Image.StartsWith("/images/")
+                    ? item.Image
+                    : "/images/" + item.Image;
+
+                    <img src="@imagePath" class="card-img-top" style="height:220px; object-fit:cover;" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text">
+                        <strong>Số tín chỉ:</strong> @item.Credits <br />
+                        <strong>Giảng viên:</strong> @item.Lecturer
+                    </p>
+
+                    <!-- Nút chi tiết -->
+                    <a asp-controller="Courses" asp-action="Details" asp-route-id="@item.Id"
+                       class="btn btn-danger btn-sm mb-2">Chi tiết</a>
+
+                    <!-- Nút Enroll -->
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("STUDENT"))
+                    {
+                        @if (enrolledCourseIds.Contains(item.Id))
+                        {
+                            <button class="btn btn-success btn-sm" disabled>Đã đăng ký</button>
+                        }
+                        else
+                        {
+                            <form asp-controller="Enroll" asp-action="EnrollCourse" method="post">
+                                <input type="hidden" name="courseId" value="@item.Id" />
+                                <button type="submit" class="btn btn-primary btn-sm">Enroll</button>
+                            </form>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav>
+    <ul class="pagination justify-content-center">
+        @if (currentPage > 1)
+        {
+            <li class="page-item">
+                <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-page="@(currentPage - 1)">Trước</a>
+            </li>
+        }
+
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <li class="page-item @(i == currentPage ? "active" : "")">
+                <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-page="@i">@i</a>
+            </li>
+        }
+
+        @if (currentPage < totalPages)
+        {
+            <li class="page-item">
+                <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-page="@(currentPage + 1)">Sau</a>
+            </li>
+        }
+    </ul>
+</nav>
